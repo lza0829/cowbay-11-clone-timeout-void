@@ -77,3 +77,40 @@ th, td { padding: 9px 10px; border-bottom: 1px solid var(--线); text-align: lef
 th { background: #f3f6fa; color: var(--次); font-weight: 600; }
 .空 { color: var(--次); }
 .错 { color: #a33; white-space: pre-wrap; }
+
+/* ===== 克隆超时作废：入口分键分色、作废列/占用列分色 ===== */
+:root {
+  --废: #b3261e;
+  --废浅: #fbe9e7;
+  --新绿: #1e7a46;
+  --新绿浅: #e3f3ea;
+  --续蓝: #2f5d8a;
+  --续蓝浅: #e7f0f8;
+}
+button.键 { color: #fff; border-color: transparent; }
+button.键-新 { background: var(--新绿); border-color: var(--新绿); }
+button.键-新:hover { background: #17603a; }
+button.键-续 { background: var(--续蓝); border-color: var(--续蓝); padding: 5px 10px; font-size: 12px; }
+button.键-续:hover { background: #244a70; }
+button.键-扫 { background: var(--牌); border-color: var(--牌); color: #fff; }
+button.键-夹 { background: #fff; color: var(--续蓝); border-color: var(--续蓝); font-size: 12px; padding: 5px 10px; }
+button.键-夹:hover { background: var(--续蓝浅); }
+button[data-键] { letter-spacing: 0.02em; }
+.徽 { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.徽-绿 { background: var(--新绿浅); color: var(--新绿); }
+.徽-红 { background: var(--废浅); color: var(--废); }
+.格-废 { color: var(--废); font-weight: 700; }
+.格-废 .副 { display: block; font-weight: 400; color: var(--次); font-size: 11px; margin-top: 2px; }
+.格-废空 { color: var(--次); font-weight: 400; }
+.占-中 { color: var(--新绿); font-weight: 700; }
+.占-清 { color: var(--废); font-weight: 700; }
+.号码 { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; }
+.结果条 { border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; border: 1px solid var(--线); background: #f5f8fb; font-size: 13px; line-height: 1.7; }
+.结果条.绿 { border-color: var(--新绿); background: var(--新绿浅); }
+.结果条.红 { border-color: var(--废); background: var(--废浅); }
+.提示条 { background: #f3f6fa; border: 1px dashed var(--线); border-radius: 8px; padding: 10px 12px; font-size: 12px; color: var(--次); line-height: 1.7; margin-bottom: 12px; }
+.夹具行 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 12px; color: var(--次); }
+.核区 { margin-top: 16px; }
+.核位-通过 { color: var(--新绿); font-weight: 700; }
+.核位-未齐 { color: var(--废); font-weight: 700; }
+.核点表 td { font-size: 12px; }

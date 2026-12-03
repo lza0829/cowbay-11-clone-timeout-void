@@ -1,5 +1,6 @@
 from app.db import 连接
 from app.modules import 影卷栈
+from app.modules import 克隆超时作废 as 作废模块
 
 空桩说明 = {
     "快照半截回滚": "空桩待实装",
@@ -12,7 +13,7 @@ from app.modules import 影卷栈
     "层容量闸": "空桩待实装",
     "冻结写快照": "空桩待实装",
     "邻池快照禁串": "空桩待实装",
-    "克隆超时作废": "空桩待实装",
+    "克隆超时作废": "扫描器侧权威回执已实装（废回号/续启闸/对撞）",
     "差分合并闸": "空桩待实装",
     "只读挂载钉": "空桩待实装",
     "快照链深闸": "空桩待实装",
@@ -26,14 +27,24 @@ from app.modules import 影卷栈
     "层哈希对拍": "空桩待实装"
 }
 
+实装模块 = {"克隆超时作废"}
+
+
 def 初始化库() -> None:
     c = 连接()
     try:
         影卷栈.初始化(c)
+        # 克隆超时作废：建 克隆占用 / 作废回执表 / 续启记录 / 同屏视图。
+        作废模块.作废台(c)
         for 名, 说明 in 空桩说明.items():
             c.execute(
                 "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
                 (名, 说明, "空"),
+            )
+        for 名 in 实装模块:
+            c.execute(
+                "UPDATE 空桩 SET 态='实装', 说明=? WHERE 名=?",
+                (空桩说明[名], 名),
             )
         if c.execute("SELECT COUNT(*) FROM 卷册").fetchone()[0] == 0:
             影卷栈.演示清台(c)
